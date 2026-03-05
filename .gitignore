@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database
+tutor.db
+
+# User data
+users.json
+progress.json
+
+# Google credentials (sensitive)
+credentials.json
+
+# Generated / runtime data
+vector_memory/
+course_memory/
+temp_audio/
+.cache/
+
+# Media assets (too large for git)
+audio/
+video/
+images/
+
+# OS
+Thumbs.db
+.DS_Store

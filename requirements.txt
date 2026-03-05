@@ -1,0 +1,13 @@
+langchain
+langgraph
+chromadb
+python-telegram-bot
+faster-whisper
+sentence-transformers
+ollama
+pydantic
+langchain-community
+langchain-huggingface
+gspread
+oauth2client
+edge-tts
