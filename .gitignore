@@ -44,3 +44,4 @@ images/
 # OS
 Thumbs.db
 .DS_Store
+.tmp_test/

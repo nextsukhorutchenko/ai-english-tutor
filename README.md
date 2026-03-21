@@ -16,7 +16,7 @@ An AI-powered English tutor that runs as a Telegram bot. It offers structured co
 
 | Component | Technology |
 |-----------|------------|
-| LLM | Ollama (llama3:8b) |
+| LLM | Ollama (qwen2.5:7b) |
 | Agent framework | LangChain + LangGraph |
 | Vector store | ChromaDB |
 | STT | faster-whisper |
@@ -49,7 +49,7 @@ venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 
 # Pull the Ollama model
-ollama pull llama3:8b
+ollama pull qwen2.5:7b
 ```
 
 ### Configuration
@@ -67,6 +67,17 @@ Place your Google Sheets `credentials.json` in the project root.
 python bot.py
 ```
 
+### Autofill IPA Phonetics (Dictionary API)
+
+```bash
+python scripts/fill_phonetics.py
+```
+
+Use `--dry-run` to preview without writing:
+
+```bash
+python scripts/fill_phonetics.py --dry-run
+```
 ## 🤖 Bot Commands
 
 | Command | Description |
@@ -115,3 +126,4 @@ python bot.py
 ## 📄 License
 
 MIT
+

@@ -23,7 +23,7 @@ class ErrorAnalysisResult(BaseModel):
     error_type: str = "grammar"
     explanation: str = ""
     correct_sentence: str = ""
-    tips: List[str] = []
+    tips: List[str] = Field(default_factory=list)
 
 
 class WeeklyPlanItem(BaseModel):
@@ -36,3 +36,7 @@ class WeeklyPlanItem(BaseModel):
 class WeeklyPlan(BaseModel):
     rationale: str
     items: List[WeeklyPlanItem]
+
+
+class IsQuestion(BaseModel):
+    is_question: bool

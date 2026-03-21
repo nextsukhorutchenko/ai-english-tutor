@@ -1,0 +1,14 @@
+[
+    {
+        "unit": "1",
+        "exercise_type": "qa",
+        "question": "Example Question: Translate 'Hello'",
+        "options": [
+            "Привіт",
+            "Бувай"
+        ],
+        "answer": "Привіт",
+        "explanation": "This is a basic greeting.",
+        "media": ""
+    }
+]

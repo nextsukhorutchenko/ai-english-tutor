@@ -29,6 +29,9 @@ def _sm2(easiness: float, interval: int, repetitions: int, quality: int):
 
 def schedule(user_id, word):
     uid = str(user_id)
+    key = (word or "").strip().lower()
+    if not key:
+        return
     today = _today()
     due = today + datetime.timedelta(days=1)
     with get_conn() as conn:
@@ -36,11 +39,9 @@ def schedule(user_id, word):
             """
             INSERT INTO spaced_repetition(user_id, word, easiness, interval_days, repetitions, due_date, last_quality, updated_at)
             VALUES (?, ?, 2.5, 0, 0, ?, 0, ?)
-            ON CONFLICT(user_id, word) DO UPDATE SET
-                due_date = excluded.due_date,
-                updated_at = excluded.updated_at
+            ON CONFLICT(user_id, word) DO NOTHING
             """,
-            (uid, word.strip().lower(), due.isoformat(), utc_now_iso()),
+            (uid, key, due.isoformat(), utc_now_iso()),
         )
         conn.commit()
 

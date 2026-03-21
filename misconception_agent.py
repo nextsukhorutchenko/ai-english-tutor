@@ -24,7 +24,12 @@ Return JSON with:
 - tips (list of 1-3 short tips)
 """
     try:
-        return ask_ai_json(prompt, ErrorAnalysisResult)
+        return ask_ai_json(
+            prompt,
+            ErrorAnalysisResult,
+            task_type="error_analysis",
+            prefer_cloud=True,
+        )
     except ValueError:
         return ErrorAnalysisResult(
             mistake=True,

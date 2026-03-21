@@ -78,7 +78,12 @@ Return JSON with fields:
 correct (bool), score (0-100), feedback, accepted_answer, correction, error_type.
 """
     try:
-        result = ask_ai_json(prompt, AssessmentResult)
+        result = ask_ai_json(
+            prompt,
+            AssessmentResult,
+            task_type="ambiguous_grading",
+            prefer_cloud=True,
+        )
     except ValueError:
         result = AssessmentResult(
             correct=False,

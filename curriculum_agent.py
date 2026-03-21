@@ -33,7 +33,12 @@ Return JSON with:
 - items: array of 7 objects with fields day, focus, est_minutes, tasks.
 """
     try:
-        plan = ask_ai_json(prompt, WeeklyPlan)
+        plan = ask_ai_json(
+            prompt,
+            WeeklyPlan,
+            task_type="plan",
+            prefer_cloud=True,
+        )
         return _format_plan(plan)
     except ValueError:
         return (

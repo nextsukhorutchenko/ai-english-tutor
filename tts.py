@@ -1,5 +1,4 @@
 import edge_tts
-import asyncio
 import os
 
 VOICE = "en-US-AriaNeural"  # Natural-sounding English female voice

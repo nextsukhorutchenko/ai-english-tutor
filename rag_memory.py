@@ -1,3 +1,5 @@
+import hashlib
+
 from langchain_community.vectorstores import Chroma
 
 try:
@@ -29,8 +31,14 @@ def save_word(user_id, word, translation):
     t = (translation or "").strip()
     text = f"User: {uid} | Word: {w} | Translation: {t}"
 
-    # Vector memory for semantic lookup.
-    get_vector_db().add_texts([text], metadatas=[{"user_id": uid, "word": w}])
+    # Vector memory for semantic lookup (idempotent upsert-like behavior).
+    doc_id = hashlib.md5(f"{uid}:{w}".encode("utf-8")).hexdigest()
+    store = get_vector_db()
+    try:
+        store.delete(ids=[doc_id])
+    except Exception:
+        pass
+    store.add_texts([text], metadatas=[{"user_id": uid, "word": w}], ids=[doc_id])
 
     # Structured memory for reporting and deterministic lookups.
     with get_conn() as conn:

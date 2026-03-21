@@ -11,3 +11,4 @@ langchain-huggingface
 gspread
 oauth2client
 edge-tts
+black

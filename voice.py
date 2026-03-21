@@ -1,10 +1,12 @@
 from faster_whisper import WhisperModel
 
 from config import WHISPER_COMPUTE_TYPE, WHISPER_DEVICE, WHISPER_MODEL
+from logging_utils import get_logger
 
 
 _model = None
 model = None  # Backward compatibility for test_setup imports.
+_LOG = get_logger(__name__)
 
 
 def get_model():
@@ -14,7 +16,7 @@ def get_model():
     try:
         _model = WhisperModel(WHISPER_MODEL, device=WHISPER_DEVICE, compute_type=WHISPER_COMPUTE_TYPE)
     except Exception as e:
-        print(f"Warning: WhisperModel failed to load: {e}")
+        _LOG.warning("whisper_model_load_failed error=%s", e)
         _model = None
     model = _model
     return _model

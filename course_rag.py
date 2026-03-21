@@ -2,6 +2,7 @@ import hashlib
 import re
 
 from langchain_community.vectorstores import Chroma
+from logging_utils import get_logger
 
 try:
     from langchain_huggingface import HuggingFaceEmbeddings
@@ -10,6 +11,7 @@ except Exception:  # pragma: no cover - fallback for older environments
 
 
 db = None
+_LOG = get_logger(__name__)
 
 _TOKEN_RE = re.compile(r"\w+")
 
@@ -83,17 +85,26 @@ def _tokenize(text: str) -> set[str]:
 
 def query_course(query, k=3, level=None, lesson=None, task_type=None):
     store = _get_db()
-    where = {}
+    clauses = []
     if level:
-        where["level"] = str(level).upper()
+        clauses.append({"level": str(level).upper()})
     if lesson is not None:
-        where["lesson"] = str(lesson)
+        clauses.append({"lesson": str(lesson)})
     if task_type:
-        where["type"] = str(task_type).lower()
-    if not where:
-        where = None
+        clauses.append({"type": str(task_type).lower()})
 
-    raw_docs = store.similarity_search(query, k=max(8, k * 4), filter=where)
+    where = None
+    if len(clauses) == 1:
+        where = clauses[0]
+    elif len(clauses) > 1:
+        where = {"$and": clauses}
+
+    try:
+        raw_docs = store.similarity_search(query, k=max(8, k * 4), filter=where)
+    except Exception:
+        # Graceful fallback if backend rejects filter expression.
+        _LOG.exception("course_rag_filtered_query_failed where=%s", where)
+        raw_docs = store.similarity_search(query, k=max(8, k * 4))
     q_tokens = _tokenize(query)
 
     scored = []

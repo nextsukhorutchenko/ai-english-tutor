@@ -18,6 +18,7 @@ def _normalize_task(level: str, row: dict, idx: int) -> dict:
         "lesson": lesson,
         "type": task_type,
         "question": str(row.get("question", "")).strip(),
+        "options": str(row.get("options", "")).strip(),
         "answer": str(row.get("answer", "")).strip(),
         "explanation": str(row.get("explanation", "")).strip(),
         "audio": str(row.get("audio", "")).strip(),
@@ -66,12 +67,3 @@ def grade_task_answer(task: dict, user_answer: str, level: str = "A1"):
         student_answer=user_answer,
         level=level,
     )
-
-
-def check_answer(user_answer, correct):
-    task = {
-        "question": "Quick answer check",
-        "answer": str(correct),
-    }
-    result = grade_task_answer(task, user_answer, level="A1")
-    return result.correct
